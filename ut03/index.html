@@ -144,7 +144,7 @@
       <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
         <p style="font-size:17px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em">Criterio d</p>
         <p style="font-size:var(--type-caption);font-weight:700;line-height:1.25;color:var(--navy)">Crear máquinas para sistemas libres y propietarios</p>
-        <p style="font-size:20px;color:var(--muted);line-height:1.45">Una para Ubuntu y otra, ligera, para las prácticas de red.</p>
+        <p style="font-size:20px;color:var(--muted);line-height:1.45">En esta unidad, una máquina para Ubuntu, un sistema libre.</p>
       </div>
     </div>
     <div style="background:var(--white);border-radius:20px;padding:26px 26px;display:grid;grid-template-columns:72px 1fr;column-gap:18px;align-items:start;box-shadow:0 2px 0 var(--line)">
@@ -1859,7 +1859,7 @@
 
 <!-- 57 Texto: cómo comprobar la red -->
 <section data-label="Cómo comprobar la red" data-seccion="3.8" data-criterio="e" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center">
-  <aside class="notas"><b>Antes de los modos, que sepan mirar.</b> En Ubuntu la red se configura sola al arrancar: pide la IP por DHCP. La tarjeta se llama enp0s3 (no eth0), y el indicador de la Terminal es el de la máquina de la práctica 3.6 (lucia@ubuntu-lucia:~$). En Linux, ping no para solo: <code>-c 3</code> manda tres paquetes; en Windows, ping manda cuatro y para. La salida de la terminal está recortada; es la de Ubuntu en NAT, como en la galería «El modo de red en VirtualBox». La regla de «los tres primeros números» es una simplificación: vale con la máscara 255.255.255.0 (el /24 que enseña ip a), la de casa y la del aula. El cortafuegos de Windows no contesta al ping: se explica en «Las redes vistas desde el anfitrión».</aside>
+  <aside class="notas"><b>Antes de los modos, que sepan mirar.</b> En Ubuntu la red se configura sola al arrancar: pide la IP por DHCP. La tarjeta se llama enp0s3 (no eth0), y el indicador de la Terminal es el de la máquina de la práctica 3.6 (lucia@ubuntu-lucia:~$). En Linux, ping no para solo: <code>-c 4</code> manda cuatro paquetes; en Windows, ping manda cuatro y para. La salida de la terminal está recortada; es la de Ubuntu en NAT, como en la galería «El modo de red en VirtualBox». La regla de «los tres primeros números» es una simplificación: vale con la máscara 255.255.255.0 (el /24 que enseña ip a), la de casa y la del aula. El cortafuegos de Windows no contesta al ping: se explica en «Las redes vistas desde el anfitrión».</aside>
   <div style="display:flex;flex-direction:column;min-width:0">
     <p style="font-size:var(--type-small);font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.06em">Redes virtuales · comprobar</p>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px">
@@ -1885,8 +1885,8 @@
       <p><span style="color:#1E8E5A">lucia@ubuntu-lucia</span>:<span style="color:#6FA8FF">~</span>$ ip route</p>
       <p>default via <span style="color:var(--yellow)">10.0.2.2</span> dev enp0s3 proto dhcp …</p>
       <p style="margin-top:14px;color:#9FB4D9">¿Hay camino hasta internet?</p>
-      <p><span style="color:#1E8E5A">lucia@ubuntu-lucia</span>:<span style="color:#6FA8FF">~</span>$ ping -c 3 1.1.1.1</p>
-      <p>3 packets transmitted, <span style="color:var(--yellow)">3 received</span>, 0% packet loss</p>
+      <p><span style="color:#1E8E5A">lucia@ubuntu-lucia</span>:<span style="color:#6FA8FF">~</span>$ ping -c 4 1.1.1.1</p>
+      <p>4 packets transmitted, <span style="color:var(--yellow)">4 received</span>, 0% packet loss</p>
       <p style="margin-top:14px;color:#9FB4D9">Windows · Terminal</p>
       <p><span style="color:#F4C20D">C:\&gt;</span> ipconfig</p>
       <p>&nbsp;&nbsp;&nbsp;Dirección IPv4. . . : <span style="color:var(--yellow)">192.168.1.25</span></p>
@@ -2022,7 +2022,7 @@
 
 <!-- 64 Capturas: el modo de red en VirtualBox -->
 <section data-label="El modo de red en VirtualBox" data-seccion="3.8" data-criterio="e" style="display:flex;flex-direction:column;padding:var(--pad-top) var(--pad-x) var(--pad-bottom)">
-  <aside class="notas"><b>Dónde se cambia y cómo se comprueba.</b> Configuración › Red › Adaptador 1 › «Conectar a» (en la 7.2.22 la etiqueta es «Conectar a», no «Conectado a»). Controlador genérico y Red en la nube [EXPERIMENTAL] no se usan en el curso. Las capturas de la máquina por dentro son de Ubuntu 24.04 (máquinas «Ubuntu» y «Ubuntu-2»): Ubuntu pide la IP sola al arrancar y su tarjeta se llama enp0s3. En NAT: 10.0.2.15 con puerta de enlace 10.0.2.2 y ping a 1.1.1.1 con respuesta. Las dos máquinas en NAT tienen la misma IP: no hay ping fallido en la captura porque un ping a 10.0.2.15 se lo hace cada una a sí misma (comprobado el 08-12-2026 con otra máquina de prueba). Por eso, en la práctica 3.9, lo que demuestra que en NAT nadie llega a la máquina es el ping desde la Terminal de Windows a la IP de Ubuntu, que no contesta. En Red NAT cada máquina recibe su propia IP de la red 10.0.2.0 (en la captura, del 08-12-2026, Ubuntu se queda con la 10.0.2.15 porque al pedir IP pide la que ya tenía y está libre, y Ubuntu-2 recibe la 10.0.2.3; en una prueba anterior con otras máquinas salieron la 10.0.2.3 y la 10.0.2.4; la puerta de enlace es siempre la 10.0.2.1), y el ping entre ellas contesta. Capturas con VirtualBox 7.2.22 en tema claro.</aside>
+  <aside class="notas"><b>Dónde se cambia y cómo se comprueba.</b> Configuración › Red › Adaptador 1 › «Conectar a» (en la 7.2.22 la etiqueta es «Conectar a», no «Conectado a»). Controlador genérico y Red en la nube [EXPERIMENTAL] no se usan en el curso. Las capturas de la máquina por dentro son de Ubuntu 24.04 (máquinas «Ubuntu» y «Ubuntu-2»): Ubuntu pide la IP sola al arrancar y su tarjeta se llama enp0s3. En NAT: 10.0.2.15 con puerta de enlace 10.0.2.2 y ping a 1.1.1.1 con respuesta. Las dos máquinas en NAT tienen la misma IP: no hay ping fallido en la captura porque un ping a 10.0.2.15 se lo hace cada una a sí misma (comprobado el 08-12-2026 con otra máquina de prueba). Por eso, en la práctica 3.9, lo que demuestra que en NAT nadie llega a la máquina es el ping desde la Terminal de Windows a la IP de Ubuntu, que no contesta. En Red NAT cada máquina recibe su propia IP de la red 10.0.2.0 (en la captura, del 08-12-2026, la 10.0.2.3 y la 10.0.2.4, con la puerta de enlace 10.0.2.1; ojo: una máquina que viene de NAT vuelve a pedir su 10.0.2.15 y, si está libre, la Red NAT se la da, así que en el aula una de las máquinas puede salir con la 10.0.2.15; para la captura se borró antes la concesión guardada), y el ping entre ellas contesta. Capturas con VirtualBox 7.2.22 en tema claro.</aside>
   <p style="font-size:var(--type-small);font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.06em">Redes virtuales · VirtualBox</p>
   <h2 style="font-size:var(--type-title);font-weight:800;line-height:1.1;margin-top:16px;color:var(--navy)">El modo de red en VirtualBox</h2>
   <ol style="list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 36px">
@@ -2037,15 +2037,15 @@
       <figcaption class="credito"><b>Oracle VirtualBox 7.2</b> (<a href="https://www.virtualbox.org/" target="_blank" rel="noopener">virtualbox.org</a>) en Windows 11 Pro. Captura: elaboración propia.</figcaption>
     </figure>
     <figure class="foto captura" data-pie="<b>Figura 3.57.</b> La máquina Ubuntu en NAT: IP 10.0.2.15, puerta de enlace 10.0.2.2 y ping a internet con respuesta.">
-      <img src="img/captura-ubuntu-nat.webp" alt="Terminal de Ubuntu con la salida de ip a, ip route y ping -c 3 1.1.1.1: la tarjeta enp0s3 con la IP 10.0.2.15, la puerta de enlace 10.0.2.2 en la línea default via y el ping con respuesta" title="Captura: elaboración propia">
+      <img src="img/captura-ubuntu-nat.webp" alt="Terminal de Ubuntu con la salida de ip a, ip route y ping -c 4 1.1.1.1: la tarjeta enp0s3 con la IP 10.0.2.15, la puerta de enlace 10.0.2.2 en la línea default via y el ping con respuesta" title="Captura: elaboración propia">
       <figcaption class="credito"><b>Ubuntu 24.04.5 LTS</b> (<a href="https://ubuntu.com/" target="_blank" rel="noopener">ubuntu.com</a>) en Oracle VirtualBox 7.2. Captura: elaboración propia.</figcaption>
     </figure>
     <figure class="foto captura" data-pie="<b>Figura 3.58.</b> Dos máquinas Ubuntu en NAT: las dos tienen la misma IP, la 10.0.2.15, y la misma puerta de enlace, la 10.0.2.2.">
       <img src="img/captura-ubuntu-nat-dos.webp" alt="Las ventanas de las máquinas Ubuntu y Ubuntu-2, las dos en NAT, con la salida de ip a: las dos tienen la IP 10.0.2.15" title="Captura: elaboración propia">
       <figcaption class="credito"><b>Ubuntu 24.04.5 LTS</b> (<a href="https://ubuntu.com/" target="_blank" rel="noopener">ubuntu.com</a>) en Oracle VirtualBox 7.2. Captura: elaboración propia.</figcaption>
     </figure>
-    <figure class="foto captura" data-pie="<b>Figura 3.59.</b> Las mismas máquinas en Red NAT: Ubuntu tiene la 10.0.2.15 y Ubuntu-2 la 10.0.2.3. Las dos usan la puerta de enlace 10.0.2.1, y el ping de una a la otra contesta.">
-      <img src="img/captura-ubuntu-rednat-dos.webp" alt="Las ventanas de las máquinas Ubuntu y Ubuntu-2 en Red NAT, con las IP 10.0.2.15 y 10.0.2.3, la puerta de enlace 10.0.2.1 en ip route y un ping de una a la otra con respuesta" title="Captura: elaboración propia">
+    <figure class="foto captura" data-pie="<b>Figura 3.59.</b> Las mismas máquinas en Red NAT: Ubuntu tiene la 10.0.2.3 y Ubuntu-2 la 10.0.2.4. Las dos usan la puerta de enlace 10.0.2.1, y el ping de una a la otra contesta.">
+      <img src="img/captura-ubuntu-rednat-dos.webp" alt="Las ventanas de las máquinas Ubuntu y Ubuntu-2 en Red NAT, con las IP 10.0.2.3 y 10.0.2.4, la puerta de enlace 10.0.2.1 en ip route y un ping de una a la otra con respuesta" title="Captura: elaboración propia">
       <figcaption class="credito"><b>Ubuntu 24.04.5 LTS</b> (<a href="https://ubuntu.com/" target="_blank" rel="noopener">ubuntu.com</a>) en Oracle VirtualBox 7.2. Captura: elaboración propia.</figcaption>
     </figure>
   </div>
