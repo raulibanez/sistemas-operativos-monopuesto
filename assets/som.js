@@ -1325,7 +1325,7 @@
           winpro: [['Un PC del aula', 'Windows 11 Education'], ['Un portátil', 'Windows 11 Pro'], ['Un servidor pequeño', 'Windows Server 2025']],
           mac: [['Un MacBook con chip de Apple', 'macOS']]
         };
-        const INV = ['Ubuntu 24.04', 'Windows 11', 'Debian 13', 'Alpine Linux', 'Windows Server 2025', 'Fedora 42', 'Windows XP', 'Linux Mint 22', 'MS-DOS 6.22'];
+        const INV = ['Ubuntu 24.04', 'Windows 11', 'Debian 13', 'openSUSE Leap 15.6', 'Windows Server 2025', 'Fedora 42', 'Windows XP', 'Linux Mint 22', 'MS-DOS 6.22'];
         const INV_ARM = ['Ubuntu 24.04 para ARM', 'Windows 11 para ARM', 'Debian 13 para ARM', 'Fedora 42 para ARM'];
         const p = PROG[rnd(0, PROG.length - 1)];
         const lista = EQ[p.hosts];
@@ -1364,11 +1364,11 @@
         const RAM = [8, 16, 16, 32][rnd(0, 3)];
         const HILOS = [4, 8, 8, 12, 16][rnd(0, 4)];
         const LIBRE = [120, 200, 250, 500][rnd(0, 3)];
-        const NOM = baraja(['Ubuntu', 'Windows 11', 'Debian', 'Alpine', 'Servidor']);
+        const NOM = baraja(['Ubuntu', 'Windows 11', 'Fedora', 'Debian sin escritorio', 'Servidor']);
         const k = rnd(2, 3);
         const vms = [];
         for (let i = 0; i < k; i++) {
-          const nombre = NOM[i], ligera = nombre === 'Alpine';
+          const nombre = NOM[i], ligera = nombre === 'Debian sin escritorio';
           const ram = ligera ? 1 : [2, 4, 4, 6, 8][rnd(0, 4)];
           const nucleos = ligera ? 1 : [1, 2, 2, 4][rnd(0, 3)];
           const max = ligera ? 8 : (nombre === 'Windows 11' ? 64 : [25, 30, 40, 50][rnd(0, 3)]);
@@ -1543,7 +1543,7 @@
       rejilla: true,
       generar() {
         const SO = [
-          { so: 'Alpine Linux (ISO virt)', ram: ['512 MB', '1 GB'], nuc: [1], disco: [8, 10, 12] },
+          { so: 'Debian 13 sin escritorio (ISO netinst, sin instalar)', ram: ['1 GB', '2 GB'], nuc: [1], disco: [8, 10, 12] },
           { so: 'Ubuntu 24.04 (sesión en vivo, sin instalar)', ram: ['4 GB'], nuc: [2], disco: [25, 30] },
           { so: 'Windows 11 (sin instalar)', ram: ['4 GB'], nuc: [2], disco: [64] }
         ];
@@ -1552,6 +1552,7 @@
         const red = ['NAT', 'Adaptador sólo anfitrión', 'Red interna, con el nombre «lab' + rnd(1, 9) + '»'][rnd(0, 2)];
         const insta = ['Recién creada', 'Antes de tocar', 'Base', 'Inicio'][rnd(0, 3)];
         const win = s.so.startsWith('Windows');
+        const sinVivo = win || s.so.startsWith('Debian');   // sin sesión en vivo: solo se llega al instalador
         const filas = [
           [{ lbl: 'nombre' }, { d: nombre, clase: 'texto' }],
           [{ lbl: 'carpeta' }, { d: 'C:\\VM\\apellido-nombre (con tus apellidos y tu nombre)', clase: 'texto' }],
@@ -1562,7 +1563,7 @@
           [{ lbl: 'red' }, { d: red, clase: 'texto' }],
           [{ lbl: 'instantánea' }, { d: `«${insta}», con la máquina apagada`, clase: 'texto' }],
           [{ lbl: 'clon enlazado' }, { d: `${nombre}-clon, con «Clonación enlazada» desde esa instantánea y direcciones MAC nuevas`, clase: 'texto' }],
-          [{ lbl: 'comprobación' }, { d: win ? 'arrancar hasta la primera pantalla del instalador'
+          [{ lbl: 'comprobación' }, { d: sinVivo ? 'arrancar hasta la primera pantalla del instalador'
             : red.startsWith('Red interna') ? 'arrancar las dos, poner a cada una una IP a mano y hacer ping de una a otra'
               : 'arrancar las dos y anotar la IP de cada una (ip a)', clase: 'texto' }]
         ];
