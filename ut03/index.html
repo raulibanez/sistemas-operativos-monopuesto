@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/som.css">
+<link rel="stylesheet" href="../assets/red-vm.css">
 <style>
 /* Solo para esta unidad: la práctica 3.9. Ninguna regla depende de ancestros de fuera de la sección (carril de miniaturas).
    Las guías tienen tres niveles fijos: «Qué haces» (arriba a la derecha), «Cómo» (a la izquierda) y «Qué tienes que ver»
@@ -2080,7 +2081,16 @@
   </div>
 </section>
 
-<!-- 66 Ejercicio interactivo: ¿qué modo de red? -->
+<!-- 66 Simulador: la red de la máquina virtual -->
+<section data-label="Simulador: la red de la máquina virtual" data-seccion="3.8" data-deck-id="sim-red" data-criterio="e" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column">
+  <aside class="notas"><b>Cambiar el modo, mirar la IP de Ubuntu en el esquema y preguntar «¿contestará?» antes de pulsar el destino.</b> Pulsar un equipo le hace ping desde el de «Estás en»; cambiar a Windows y al servidor para probar desde fuera. Recorrido: NAT (internet sí; desde Windows y el servidor, no); DHCP del aula apagado (en NAT no cambia nada); puente; puente sin DHCP (sin IP) e IP a mano, buena y de otra red; sólo anfitrión. La 192.168.1.120 la da el router en el ejemplo: en el aula será otra. Sin DNS: por eso 1.1.1.1 y no google.com; con IP a mano, un Ubuntu real también pide el DNS. Un ping a Windows contesta siempre que haya camino, como en la tabla «Quién ve a quién»: el simulador no tiene cortafuegos, y la frase avisa de que un Windows real puede no contestar (por eso en la práctica el ping va de Windows a Ubuntu). Sin DHCP, Ubuntu se queda en «Conectando…»; IP a mano en Configuración › Red › Cableado › ⚙ › IPv4 › Manual. Escribiendo funcionan ip a, ip route e ipconfig. Faltan Red NAT y Red interna. Simplificado: «se pierde en el router» (sale y se pierde fuera); ttl y tiempos de ejemplo. Sin comprobar: que el DHCP de VirtualBox (.100) conteste al ping.</aside>
+  <div class="red-vm">
+    <span class="pill">Simulador</span>
+    <h2 style="font-size:38px;font-weight:800;line-height:1.1;margin-top:14px;color:var(--navy)">La red de la máquina, modo a modo</h2>
+  </div>
+</section>
+
+<!-- 67 Ejercicio interactivo: ¿qué modo de red? -->
 <section data-deck-id="ej-modos-red" data-label="Practica: ¿qué modo de red?" data-seccion="3.8" data-criterio="e" style="display:grid;grid-template-columns:1fr 1.35fr;gap:72px;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);align-items:stretch">
   <aside class="notas"><b>Tres modos de ejercicio, todos con VirtualBox.</b> Casos: leer la situación y elegir el modo (alguno admite dos respuestas, como NAT o Red NAT cuando solo hace falta internet en una red que no deja equipos nuevos). Quién ve a quién: las cinco preguntas son las cinco columnas de la tabla «Quién ve a quién», celda a celda, en los seis modos. Por la IP: con el ipconfig del anfitrión, la IP de la máquina y cómo la ha recibido, deducir el modo y si el anfitrión llega a ella. 10.0.2.15 es el NAT; otra 10.0.2.x (de la .3 en adelante), la Red NAT; 192.168.56.x, solo anfitrión; una de la red del aula, puente; una puesta a mano, red interna. Racha de diez en cada modo para el examen.</aside>
   <div>
@@ -2092,7 +2102,7 @@
   <div class="ej" data-tipo="modos-red"></div>
 </section>
 
-<!-- 67 Pregunta: ¿qué modo para que la clase vea tu web? -->
+<!-- 68 Pregunta: ¿qué modo para que la clase vea tu web? -->
 <section data-label="¿Qué modo para que la clase vea tu web?" data-seccion="3.8" data-criterio="e" style="display:grid;grid-template-columns:1fr 1.15fr;gap:96px;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);align-items:center">
   <aside class="notas"><b>Dejar que propongan antes de revelar.</b> La respuesta de libro es puente. La de técnico añade NAT con reenvío de puertos: el anfitrión pasa a la máquina lo que le llega a un puerto (en VirtualBox, botón «Reenvío de puertos» de Configuración › Red con el adaptador en NAT; en la Red NAT, pestaña «Reenvío de puertos» de la red en la herramienta Red). Sirve cuando la red del centro no deja meter equipos nuevos; los compañeros escriben la IP del anfitrión y ese puerto. No se usa en el curso. Si solo la va a ver uno mismo, solo anfitrión: el navegador de Windows entra por la 192.168.56.x de la máquina.</aside>
   <div>
@@ -2112,7 +2122,7 @@
   </div>
 </section>
 
-<!-- 68 Quiz: modo de red aislado -->
+<!-- 69 Quiz: modo de red aislado -->
 <section class="dark" data-label="Quiz: modo de red aislado" data-seccion="3.8" style="background:var(--navy);color:var(--white);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1.2fr;gap:96px;align-items:center">
   <aside class="notas">Comprobación de la sección 3.8. Solo las máquinas, sin internet y sin anfitrión: red interna. Red NAT tiene internet; puente deja entrar a todo el aula; solo anfitrión deja entrar al anfitrión. En VMware este modo es el LAN segment, y en Hyper-V, el conmutador privado.</aside>
   <div class="quiz" data-correct="3" data-ok="Correcto. La red interna solo existe entre las máquinas que se conectan a ella: no tiene internet y el anfitrión no está dentro." data-ko="No. Repasa la tabla de quién ve a quién: hay un modo en el que ni siquiera el anfitrión está en la red." style="display:contents">
@@ -2131,7 +2141,7 @@
   </div>
 </section>
 
-<!-- 69 Práctica 3.9: modos de red con Ubuntu (enunciado, con el recorrido y las tres capturas de cada modo) -->
+<!-- 70 Práctica 3.9: modos de red con Ubuntu (enunciado, con el recorrido y las tres capturas de cada modo) -->
 <section data-label="Práctica: modos de red con Ubuntu" data-seccion="3.9" data-deck-id="practica-3-9" data-deck-section="3.9" data-criterio="d" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:minmax(0,1fr) 600px;grid-template-rows:auto auto minmax(0,1fr);gap:30px 48px">
   <aside class="notas">Práctica 3.9 (nueva el 08-12-2026: sustituye a la práctica anterior, guardada en Misc/copias/ut03-2026-12-08-antes-de-quitar-alpine). Individual, en clase, con la máquina Ubuntu de la práctica 3.6. Va al cuaderno: cómo se puntúa se explica en clase. <b>La IA está permitida</b>: pueden usarla para entender un paso o redactar las frases. Se entrega en un único PDF. Sale de la tarea de redes del curso pasado, corregida: los pings ahora dependen solo del modo (el ping a Windows no vale, porque su cortafuegos no contesta), y el «análisis comparativo de ventajas, desventajas y casos de uso» <b>ya no se pide</b>: lo sustituye una frase debajo de cada captura (hubo además una tabla de resultados para rellenar, quitada el 08-12-2026 porque confundía: la conclusión se pide en la frase de la captura de los pings, que dice cuáles han contestado y cuáles no). Las 9 capturas: por cada modo, la configuración de red en VirtualBox, la ventana de la máquina con ip a e ip route junto al ipconfig de Windows, y los pings. <b>Resultados esperados</b> (para corregir; no van en pantalla): <b>NAT:</b> internet sí; puerta de enlace 10.0.2.2, sí contesta; Windows → Ubuntu (10.0.2.15), no (en el PC de prueba salió «Tiempo de espera agotado»; en el aula puede salir eso o «Host de destino inaccesible»); compañero, no se prueba. <b>Adaptador puente:</b> internet sí; puerta de enlace, el router del aula, normalmente sí; Windows → Ubuntu sí; la Ubuntu del compañero, sí. <b>Adaptador sólo anfitrión:</b> internet no; puerta de enlace: ip route no tiene línea default via (comprobado el 08-12-2026: solo sale «192.168.56.0/24 dev enp0s3 …»), así que se dice en la frase de la captura; el ping a google.com da «Fallo temporal en la resolución del nombre» y el ping a 1.1.1.1, «La red es inaccesible»; Windows → Ubuntu sí, a una 192.168.56.x. <b>Antes de mandarla, comprobar en un PC del aula</b> que una máquina en Adaptador puente recibe IP de la red del centro (y que dos máquinas en puente se hacen ping) y que en Windows existe el adaptador «VirtualBox Host-Only Ethernet Adapter» (ipconfig /all). Si la red del centro no deja el puente, ese modo se queda en «no» y se comenta en clase. Ubuntu contesta al ping de serie (su cortafuegos viene desactivado). Instantánea y restaurar: con la máquina apagada (comprobado el 08-12-2026 con VBoxManage 7.2.22: con la máquina encendida, restaurar falla). Cubre los criterios d (usa su máquina con un sistema libre), e (configura la red y la instantánea) y f (relaciona la máquina con el anfitrión y con la red del aula) del RA5. <b>Cómo está montada</b> (rehecha el 08-12-2026, de 3 diapositivas a 5, porque un alumno que no ha visto Linux se atascaba): el enunciado con el recorrido (los pasos 2, 3 y 4 se repiten con cada modo: 3 modos × 3 capturas) y una lista de las tres capturas que se hacen en cada modo (antes era una cuadrícula con casillas, quitada el 08-12-2026 porque parecía otra tabla que hacer); detrás, cuatro guías con el mismo patrón, siempre en el mismo sitio: «Qué haces» arriba a la derecha, «Cómo» a la izquierda y «Qué tienes que ver» en la caja de borde amarillo de la derecha, con la pastilla de la captura que toca. Los números de la Figura 3.61 son los de las guías: pasos 1 y 2, paso 3, paso 4, pasos 5 y 6. <b>Código de color</b> de toda la práctica: naranja (#FF9466), lo que se escribe en Ubuntu; azul (#0B4AB5), lo que se escribe en Windows; en las pastillas, en las terminales de ejemplo, en las flechas del esquema de los pings y en las letras de las órdenes. La regla del ping al Windows del compañero ha pasado a la guía de los pings.</aside>
   <div style="display:flex;flex-direction:column;min-width:0">
@@ -2182,7 +2192,7 @@
   </div>
 </section>
 
-<!-- 70 Práctica 3.9: guía de los pasos 1 y 2, la instantánea y el modo de red -->
+<!-- 71 Práctica 3.9: guía de los pasos 1 y 2, la instantánea y el modo de red -->
 <section data-label="Práctica: la instantánea y el modo de red" data-seccion="3.9" data-criterio="e" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:24px 48px">
   <aside class="notas"><b>Paso 1, la instantánea:</b> se toma al principio, una sola vez, con la máquina apagada, en la pestaña Instantáneas de la ventana principal › Tomar (comprobado el 08-12-2026 con VBoxManage 7.2.22: con la máquina encendida, restaurar falla). Está explicada en la 3.7, en «Instantáneas, clonar y exportar en VirtualBox». El botón del cuadro de Tomar («Aceptar») se confirma con la captura del cuadro. <b>Paso 2, el modo. Dónde se cambia:</b> Configuración › Red › Adaptador 1 › «Conectar a» (así sale en VirtualBox 7.2.22). Los nombres de los modos, tal como salen en español: «NAT», «Adaptador puente» y «Adaptador sólo anfitrión». En puente, en «Nombre» se elige la tarjeta real del anfitrión por la que sale (la Ethernet del aula); en sólo anfitrión, el adaptador «VirtualBox Host-Only Ethernet Adapter». En NAT, «Nombre» sale en gris. <b>Por qué apagada:</b> al encender, Ubuntu pide la IP por DHCP en el modo nuevo; si se cambia con la máquina encendida, puede quedarse la IP del modo anterior hasta que se reconecte la red. <b>Apagar:</b> desde el propio Ubuntu, como en un PC (las mismas palabras que «Arrancar, entrar y salir»); «Apagar la máquina» desde VirtualBox es como tirar del cable. <b>Captura 1:</b> la ventana de Configuración con el modo elegido (y, en puente y sólo anfitrión, el «Nombre»), antes de pulsar Aceptar. <b>Galería:</b> la pestaña Instantáneas con «Antes de la red», el cuadro de Tomar con el nombre escrito, la lista de modos (la misma captura que en «El modo de red en VirtualBox»), el modo puente y el modo sólo anfitrión con su «Nombre». Los pasos de la izquierda llevan a su captura al pulsarlos. Las capturas de Ubuntu en NAT y en sólo anfitrión que estaban antes en esta guía se han quitado: enseñaban los resultados (en sólo anfitrión, la falta de default via y el ping fallido). Siguen en img/ y la de NAT se usa en «El modo de red en VirtualBox».</aside>
   <div class="p39-cab" style="grid-column:1 / -1;min-width:0">
@@ -2242,7 +2252,7 @@
   </div>
 </section>
 
-<!-- 71 Práctica 3.9: guía del paso 3, mira la red -->
+<!-- 72 Práctica 3.9: guía del paso 3, mira la red -->
 <section data-label="Práctica: mira la red" data-seccion="3.9" data-criterio="f" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:24px 48px">
   <aside class="notas"><b>Las órdenes:</b> en Ubuntu la tarjeta se llama enp0s3 (no eth0); la tarjeta lo (el bucle local, 127.0.0.1) no interesa. ip a y ip route no piden sudo. <b>La captura de Ubuntu es real</b>: ip a a secas, con los bloques 1: lo y 2: enp0s3 (con link/ether e inet6, que no hay que mirar), e ip route; los recuadros 1 y 2 marcan la IP (10.0.2.15) y la puerta de enlace (10.0.2.2) de Ubuntu en NAT, y el bloque lo va atenuado. Los números 1 y 2 se usan otra vez en la guía de los pings: el ping C va a la IP del 1 y el B, a la del 2. Si ip route no tiene línea default via, no hay puerta de enlace y se dice en la frase de la captura (pasa en sólo anfitrión, pero eso no se dice en pantalla). <b>Windows:</b> la Terminal se abre con botón derecho en Inicio › Terminal (Windows 11). La maqueta de ipconfig está recortada: en ipconfig salen varios adaptadores, el de la red del aula y el de VirtualBox, con la 192.168.56.1; en sólo anfitrión, la IP de Ubuntu es de la misma red que este último. Las IP de Windows de la maqueta son de ejemplo. <b>La Captura 2</b> lleva las dos ventanas a la vez: Windows + flecha izquierda o derecha las pone cada una en una mitad de la pantalla, y Windows + Mayús + S abre la herramienta Recortes. Si el teclado está dentro de la máquina (después de hacer clic en ella), la tecla Windows va a Ubuntu y no a Windows: por eso se dice en pantalla que antes se pulse el Ctrl derecho, la tecla anfitrión. No comprobado en el aula: si no funciona, se arrastra la ventana por su barra de título hasta el borde de la pantalla.</aside>
   <div class="p39-cab" style="grid-column:1 / -1;min-width:0">
@@ -2285,7 +2295,7 @@
   </div>
 </section>
 
-<!-- 72 Práctica 3.9: guía del paso 4, haz los pings -->
+<!-- 73 Práctica 3.9: guía del paso 4, haz los pings -->
 <section data-label="Práctica: haz los pings" data-seccion="3.9" data-criterio="f" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);grid-template-rows:auto minmax(0,1fr);gap:24px 48px">
   <aside class="notas"><b>Los pings dependen solo del modo.</b> Desde Ubuntu, a internet (google.com) y a su puerta de enlace (la IP de default via; si no hay, se dice en la frase). Desde Windows, a la IP de Ubuntu: Ubuntu contesta al ping, y Windows no, por su cortafuegos; por eso nunca se hace ping a un Windows. Solo en puente, ping a la Ubuntu de un compañero, que tiene que estar en puente a la vez: que se pongan por parejas. En Linux, ping no para solo: -c 4 manda 4 paquetes y para; en Windows, ping manda 4 y para. Si contesta, en Ubuntu salen líneas «64 bytes from…» y en Windows, «Respuesta desde…». IP de referencia: la 10.0.2.2 y la 10.0.2.15 son las del NAT, y la 192.168.1.121 sería la Ubuntu de un compañero en puente. <b>El esquema</b> no dice si cada ping contesta: eso lo descubren ellos. Flechas naranjas, las que salen de Ubuntu (A, B y D); azul, la que sale de Windows (C). En NAT la puerta de enlace es el router virtual de VirtualBox, dentro del PC; el esquema la dibuja fuera a propósito, para no adelantar nada. Las letras A, B, C y D solo sirven para nombrar los pings (la tabla de resultados que las usaba como columnas se quitó), y los recuadros 1 y 2 son los de la captura de «Mira la red». <b>Cómo se ve si no contesta.</b> En Ubuntu, la captura es la del ping a google.com sin salida a internet: «ping: google.com: Fallo temporal en la resolución del nombre» (no sabe qué IP tiene google.com). Con una IP, sale «La red es inaccesible» (el ping a 1.1.1.1 en sólo anfitrión) o «4 packets transmitted, 0 received, 100% packet loss». En Windows, «Tiempo de espera agotado para esta solicitud.» o, a veces, «Host de destino inaccesible»: las dos son «no». Las maquetas de Windows llevan el texto del ping de Windows en español, con IP de ejemplo. <b>Captura 3:</b> las dos terminales con los pings de ese modo, como en la Captura 2.</aside>
   <div class="p39-cab" style="grid-column:1 / -1;min-width:0">
@@ -2328,7 +2338,7 @@
   </div>
 </section>
 
-<!-- 73 Práctica 3.9: guía de los pasos 5 y 6, el PDF y restaurar la instantánea -->
+<!-- 74 Práctica 3.9: guía de los pasos 5 y 6, el PDF y restaurar la instantánea -->
 <section data-label="Práctica: el PDF y la instantánea" data-seccion="3.9" data-criterio="f" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:24px 48px">
   <aside class="notas"><b>El PDF</b> sustituye al «análisis comparativo de ventajas, desventajas y casos de uso» del curso pasado: 9 capturas y una frase debajo de cada una. No hay tabla de resultados (se quitó el 08-12-2026: «esa tabla confunde; para chicos de 16 años es mejor que lo hagan directamente»). La conclusión de cada modo va en la frase de la Captura 3, que dice qué pings han contestado y cuáles no. La frase que vale dice qué se ve, con los datos; «Captura 2» no dice nada. El ejemplo de la Captura 3 adelanta un resultado del NAT (Windows no llega a la máquina): está en la teoría de la 3.8 y la captura lo tiene que enseñar igualmente. La IA está permitida para escribir las frases. <b>Restaurar:</b> al final, con la máquina apagada, se elige «Antes de la red» y se pulsa Restaurar (comprobado el 08-12-2026 con VBoxManage 7.2.22: con la máquina encendida, restaurar falla). Al restaurar, VirtualBox pregunta si se quiere guardar antes el estado actual (comprobado el 08-12-2026 en la 7.2.22): cuadro «VirtualBox - Pregunta», «Está a punto de restaurar la instantánea Antes de la red. Puede crear una instantánea del estado actual de la máquina virtual primero marcando la casilla de abajo; si no hace esto el estado actual se perderá permanentemente. ¿Desea continuar?», con la casilla «Crear una instantánea del estado actual de la máquina» MARCADA por defecto y los botones Restaurar y Cancelar. Si no se quita la marca, cada alumno acumula una instantánea de más; por eso la guía dice quitarla. El cuadro solo sale si la máquina ha cambiado desde la instantánea (aquí siempre: se ha cambiado la red). Está explicada en la 3.7, en «Instantáneas, clonar y exportar en VirtualBox». La máquina vuelve a NAT porque la instantánea se tomó con NAT.</aside>
   <div class="p39-cab" style="grid-column:1 / -1;min-width:0">
@@ -2383,7 +2393,7 @@
 
 <!-- ============ BLOQUE 8 · Secciones 3.10 y 3.11 (práctica) · Rendimiento y actividad del sistema ============ -->
 
-<!-- 74 Texto: lo que cuesta una máquina virtual -->
+<!-- 75 Texto: lo que cuesta una máquina virtual -->
 <section data-label="Lo que cuesta una máquina virtual" data-seccion="3.10" data-deck-id="rendimiento" data-deck-section="3.10" data-criterio="g" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column">
   <aside class="notas"><b>Criterio g: hay que medir para poder decirlo.</b> Con VT-x el procesador va casi a velocidad real; lo que más pierde es el disco (un archivo dentro de otro disco) y los gráficos. Con un disco mecánico se nota muchísimo: por eso el aula tiene SSD. La memoria no se reserva entera al encender: VirtualBox la va cogiendo según la máquina la usa, hasta lo asignado, y la devuelve al apagarla (medición en las notas de «Observar la actividad»). Por eso al anfitrión se le dejan sus 4 GB: la máquina puede llegar a usar todo lo que se le ha dado. Y el detalle del criterio f: la máquina entera es un proceso del anfitrión, VirtualBoxVM.exe, el que dibuja su ventana (con la máquina encendida salen además dos VirtualBoxVM.exe diminutos del arranque protegido). En VMware Workstation Pro el equivalente es vmware-vmx.exe.</aside>
   <p style="font-size:var(--type-small);font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.06em">Rendimiento</p>
@@ -2400,7 +2410,7 @@
   </div>
 </section>
 
-<!-- 75 Texto: medir: pruebas de rendimiento -->
+<!-- 76 Texto: medir: pruebas de rendimiento -->
 <section data-label="Medir: pruebas de rendimiento" data-seccion="3.10" data-criterio="g" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1fr;gap:72px">
   <aside class="notas"><b>Una prueba de rendimiento (benchmark) solo vale si se repite igual.</b> Speedometer está en browserbench.org: funciona en cualquier navegador sin instalar nada, así que sirve fuera y dentro (en Ubuntu, con Firefox). Discos de Ubuntu (así sale en la búsqueda): elegir el disco, menú de los tres puntos (arriba a la derecha), «Probar el rendimiento del disco…»; abre la ventana «Banco de pruebas» con el botón «Iniciar prueba de rendimiento…» y los datos «Tasa media de lectura», «Tasa media de escritura» y «Tiempo medio de acceso» (comprobado el 17-11-2026 con Ubuntu 24.04.5; hay capturas, captura-ubuntu-discos-rendimiento.webp y captura-ubuntu-discos-banco-pruebas.webp, sin poner en la diapositiva). Discos llama al disco de 25 GB «27 GB Hard Disk»: VirtualBox cuenta en GiB y Discos en GB. 7-Zip trae su propia prueba de rendimiento en Windows y en Linux (opcional). Se compara en porcentaje: lo que saca la máquina virtual dividido entre lo que saca el anfitrión.</aside>
   <div style="display:flex;flex-direction:column;min-width:0">
@@ -2427,7 +2437,7 @@
   </div>
 </section>
 
-<!-- 76 Texto: observar la actividad -->
+<!-- 77 Texto: observar la actividad -->
 <section data-label="Observar la actividad" data-seccion="3.10" data-criterio="g" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1.1fr;gap:64px">
   <aside class="notas"><b>Análisis de la actividad del sistema</b>, que pide el currículo. Mirar las dos vistas a la vez: dentro, el Monitor del sistema de Ubuntu (nombre comprobado en Ubuntu 24.04.5: así sale en la búsqueda; pestañas «Procesos», «Recursos» y una tercera que sale cortada, «Sistemas de a…») al 100 por ciento de sus 2 núcleos; fuera, el Administrador de tareas marca VirtualBoxVM.exe con 2 de 8 hilos, un 25 por ciento. La maqueta es la pestaña Detalles, que enseña el nombre del archivo de cada proceso; en la pestaña Procesos salen con su descripción: «VirtualBox Virtual Machine» (VirtualBoxVM.exe, la máquina encendida, que dibuja su ventana), «VirtualBox Manager» (VirtualBox.exe, la ventana del administrador), «VirtualBox Interface» (VBoxSVC.exe, el servicio que guarda la configuración y coordina las máquinas) y «VirtualBox Global Interface» (VBoxSDS.exe, el servicio del sistema). Por cada máquina encendida salen además otros dos VirtualBoxVM.exe muy pequeños (2 o 3 MB, sin ventana): son del arranque protegido de VirtualBox; la maqueta no los pone. Nombres y descripciones, de los archivos de VirtualBox 7.2.22; memoria (privada), medida con Get-Process: VirtualBoxVM.exe, unos 100 MB con la Ubuntu de 4 GB (96-106 MB, medición del 17-11-2026, abajo); VirtualBox.exe, VBoxSVC.exe y VBoxSDS.exe, medidos con una máquina de prueba más pequeña (no dependen del tamaño de la máquina); CPU, Edge y Explorador, de ejemplo. Ojo: VirtualBoxVM.exe ocupa unos 100 MB con una máquina de 4 GB, así que la memoria de la invitada no se ve sumada a ese proceso (cuarta viñeta). Medido el 17-11-2026 con VirtualBox 7.2.22 y una máquina Linux de prueba sin escritorio ni ventana con 2048 MB asignados: memoria en uso del anfitrión antes de encender, 24 616 MB; con la máquina arrancada (45 s), 24 748 MB, solo 132 MB más; tras escribir 900 MB dentro de la máquina, 25 679 MB, 1063 MB más que antes de encender; al apagarla volvió a bajar (24 411 MB). El proceso principal de la máquina marcó todo el rato 38 MB de espacio de trabajo y 31 MB de memoria privada, antes y después de escribir los 900 MB. Conclusión: la memoria de la máquina no se ve en su proceso, sino en la memoria en uso del anfitrión (Rendimiento › Memoria), y VirtualBox no la coge toda al encender: la va cogiendo según la máquina la usa, hasta lo asignado. Por eso la regla de reparto no cambia: al anfitrión hay que dejarle sus 4 GB, porque la máquina puede llegar a usar todo lo que se le ha dado. <b>Repetido el 17-11-2026 con la Ubuntu de 4 GB</b> (Ubuntu 24.04.5, anfitrión de 32 GB con otros programas abiertos): el proceso VirtualBoxVM.exe de la ventana marcó 133 MB de espacio de trabajo con el escritorio y 138-140 MB con Firefox abierto dentro (96-106 MB de memoria privada); salen además dos VirtualBoxVM.exe pequeños sin ventana. La memoria que VirtualBox tenía ocupada para la máquina (su propio contador, que no depende del resto de programas) era de unos 2,3 GB con el escritorio recién abierto y de casi los 4 GB (3,97 GB) con Firefox abierto. Dentro, Ubuntu decía que usaba entre 1 y 1,7 GB (free -m); el resto lo llenaba con caché (búf/caché de 1,2 a 2,4 GB), que para el anfitrión también ocupa. Al apagarla, el anfitrión recuperó unos 4,6 GB de golpe. Confirma la regla del módulo: hay que contar con que la máquina llega a usar todo lo asignado. Ojo: la subida de la «memoria en uso» del anfitrión no sirve como medida en un equipo con otros programas abiertos (la misma prueba dio +2,4 GB una vez y +0,6 GB otra); en el aula, mirar con todo lo demás cerrado. El Monitor de recursos (resmon) da más detalle por proceso. <b>Medido otra vez el 08-12-2026</b> con la Ubuntu de 4096 MB y 2 procesadores, sin ventana (headless), en un anfitrión de 32 GB: memoria en uso del anfitrión, 15 684 MB antes de encenderla y entre 17 658 y 18 079 MB unos 2 minutos después de llegar al escritorio (de 2,0 a 2,4 GB más); el proceso, que sin ventana es VBoxHeadless.exe, marcó 59 MB de memoria privada; CPU en reposo, en torno al 1 % de un núcleo; dentro, free -m daba 1072 MB usados y 1348 MB de búfer/caché.</aside>
   <div style="display:flex;flex-direction:column;min-width:0">
@@ -2457,7 +2467,7 @@
   </div>
 </section>
 
-<!-- 77 Pregunta: ¿más núcleos, más rápido? -->
+<!-- 78 Pregunta: ¿más núcleos, más rápido? -->
 <section data-label="¿Más núcleos, más rápido?" data-seccion="3.10" data-criterio="g" style="display:grid;grid-template-columns:1fr 1.15fr;gap:96px;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);align-items:center">
   <aside class="notas"><b>El error más común al configurar.</b> Dejar que apuesten. Con más núcleos que hilos reales, el hipervisor tiene que repartir turnos entre núcleos virtuales que compiten por los mismos hilos: peor. Y si el anfitrión se queda sin memoria, empieza a tirar del archivo de paginación (pagefile.sys, UT2) y todo se arrastra. Enlazar con las reglas de reparto (3.5) y con la práctica 3.11, donde se mide. Los núcleos y la memoria se cambian con la máquina apagada.</aside>
   <div>
@@ -2480,7 +2490,7 @@
   </div>
 </section>
 
-<!-- 78 Quiz: proceso de la máquina -->
+<!-- 79 Quiz: proceso de la máquina -->
 <section class="dark" data-label="Quiz: proceso de la máquina" data-seccion="3.10" style="background:var(--navy);color:var(--white);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1.2fr;gap:96px;align-items:center">
   <aside class="notas">Comprobación de la sección 3.10. VirtualBoxVM.exe es la máquina virtual vista desde el anfitrión: el proceso que dibuja su ventana (con dos VirtualBoxVM.exe diminutos más, del arranque protegido). Los distractores son procesos de VirtualBox que existen de verdad: VirtualBox.exe es la ventana del administrador (está abierta aunque no haya ninguna máquina encendida), VBoxSVC.exe es el servicio que guarda la configuración y coordina las máquinas, y VBoxService.exe es el servicio de las Guest Additions, que corre dentro del invitado, no en el anfitrión. En VMware el proceso de la máquina es vmware-vmx.exe.</aside>
   <div class="quiz" data-correct="0" data-ok="Correcto. Cada máquina encendida es un proceso VirtualBoxVM.exe en el anfitrión. VirtualBox.exe es la ventana del administrador y VBoxSVC.exe, el servicio de VirtualBox; VBoxService.exe corre dentro del invitado." data-ko="No. Busca el proceso que aparece al encender una máquina y desaparece al apagarla: lleva VM en el nombre." style="display:contents">
@@ -2499,7 +2509,7 @@
   </div>
 </section>
 
-<!-- 79 Práctica 3.11: pruebas de rendimiento -->
+<!-- 80 Práctica 3.11: pruebas de rendimiento -->
 <section data-label="Práctica: pruebas de rendimiento" data-seccion="3.11" data-deck-id="practica-3-11" data-deck-section="3.11" data-criterio="g" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1.2fr 1fr;gap:64px">
   <aside class="notas">Práctica 3.11, individual, en clase, una hora, con la máquina Ubuntu de la práctica 3.6, en VirtualBox. Todas las configuraciones caben en un PC de 8 GB. Los números son de su equipo: no se pueden copiar ni pedir a una IA. Los núcleos y la memoria se cambian en Configuración › Sistema, con la máquina apagada. La memoria en uso del anfitrión se lee en Administrador de tareas › Rendimiento › Memoria: compararla con la de VirtualBoxVM.exe, que puede salir mucho más pequeña que la asignada (ver las notas de «Observar la actividad»). Cubre los criterios g y f. Desde el 08-12-2026 es una actividad de clase, no evaluable: no hay ficha que entregar, cada uno apunta sus números para sí y los compara. El criterio g se evalúa en el examen de teoría. Si el aula tiene tortuga verde en la barra de estado (VirtualBox funcionando a través de Hyper-V), anotarlo: es un resultado interesante.</aside>
   <div style="display:flex;flex-direction:column;min-width:0">
@@ -2531,7 +2541,7 @@
 
 <!-- ============ BLOQUE 9 · Secciones 3.12 y 3.13 · Evaluación y cierre ============ -->
 
-<!-- 80 Práctica 3.12: test masivo -->
+<!-- 81 Práctica 3.12: test masivo -->
 <section class="dark" data-label="Práctica: test masivo" data-seccion="3.12" data-deck-id="practica-3-12" data-deck-section="3.12" style="background:var(--navy);color:var(--white);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1fr;gap:80px">
   <aside class="notas">Práctica 3.12. Igual que en la UT1 y la UT2: test de toda la unidad en takataka.io con un banco grande preparado por el profesor; cada alumno recibe un subconjunto distinto y al azar. Sesión anunciada, en el aula, con las diapositivas abiertas si se quiere, sin IA. Cuenta como práctica dentro del 40 por ciento. Cubre sobre todo los criterios a, b, c, e y f. El logotipo de TakaTaka es marca de sus titulares y se usa solo para identificar la herramienta.</aside>
   <div style="display:flex;flex-direction:column;min-width:0">
@@ -2558,7 +2568,7 @@
   </div>
 </section>
 
-<!-- 81 Examen de la unidad -->
+<!-- 82 Examen de la unidad -->
 <section data-label="Examen de la unidad" data-seccion="3.13" data-deck-id="examen" data-deck-section="3.13" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column">
   <aside class="notas">Sección 3.13: el examen. Desde el 08-12-2026 es solo de teoría, sin parte práctica (decisión del profesor). Formato (se explica en clase y puede cambiar en cada examen; no va en pantalla): test y preguntas cortas de 3.1 a 3.10, en papel (por ejemplo: diferencia entre tipo 1 y tipo 2, qué ocupa un disco dinámico, qué modo elegir para un caso, por qué no responde un ping). Cubre los criterios a, b, c, e, f y g del RA5. Lo práctico (criterios d, e y f) se evalúa con el cuaderno de la práctica 3.9 (Modos de red con Ubuntu) y las evidencias de clase. Fecha: se anuncia en clase con al menos una semana.</aside>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
@@ -2584,7 +2594,7 @@
   </div>
 </section>
 
-<!-- 82 Texto: cómo practicar para el examen -->
+<!-- 83 Texto: cómo practicar para el examen -->
 <section data-label="Cómo practicar para el examen" data-seccion="3.13" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1.2fr;gap:72px">
   <aside class="notas">Lo que hay que traer hecho de casa: racha de diez en los cuatro ejercicios interactivos (los modos de red, en sus tres modos). Quien tenga ordenador en casa puede instalar VirtualBox (libre y gratuito, el mismo del aula) y repetir lo hecho en clase; el Extension Pack no hace falta. Desde el 08-12-2026 el examen es solo de teoría: aquí ya no se habla de la parte práctica. Desde el 08-12-2026 la unidad no tiene hoja por semilla (decisión del profesor: «no va a haber»). En el examen no se lleva nada.</aside>
   <div style="display:flex;flex-direction:column;min-width:0">
@@ -2610,7 +2620,7 @@
   </div>
 </section>
 
-<!-- 83 Resumen 1/3 -->
+<!-- 84 Resumen 1/3 -->
 <section class="dark" data-label="Resumen 1/3" data-deck-id="resumen" data-deck-section="Fin" style="background:var(--navy);color:var(--white);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column">
   <aside class="notas">Resumen de las secciones 3.1 y 3.2, en tres diapositivas con un color por bloque temático: amarillo, qué es una máquina virtual; azul, cómo funciona. Leerlo con ellos como repaso antes del test masivo y del examen: cada frase es una posible pregunta de teoría. Lo que no cabe aquí y también entra: los usos (probar sistemas, programas antiguos o sospechosos, servidores, la nube), la diferencia entre emular y virtualizar, y la máquina virtual frente al contenedor. Ejemplos de tipo 1: ESXi, Hyper-V, Proxmox.</aside>
   <p style="font-size:var(--type-small);font-weight:600;color:var(--yellow);text-transform:uppercase;letter-spacing:.06em">Unidad 3</p>
@@ -2627,7 +2637,7 @@
   </div>
 </section>
 
-<!-- 84 Resumen 2/3 -->
+<!-- 85 Resumen 2/3 -->
 <section class="dark" data-label="Resumen 2/3" style="background:var(--navy);color:var(--white);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column">
   <aside class="notas">Resumen de las secciones 3.3 y 3.5: verde, el software; naranja, la máquina por dentro. VirtualBox es libre (GPLv3); VMware Workstation Pro es gratuito desde 2024; Hyper-V viene en Windows 11 Pro, Enterprise y Education. El Extension Pack (licencia PUEL, propietaria) añade en la 7.x el escritorio remoto (VRDP), la cámara web del anfitrión, el arranque por red PXE de Intel, el cifrado de discos y la integración con la nube de Oracle; el USB 2.0 y 3.0, el TPM y el arranque seguro ya van en el paquete base. Guest Additions es «complementos del invitado» en la interfaz en español; en VMware se llaman VMware Tools. En Ubuntu, lo que se nota al instalarlas es la pantalla ajustada, el portapapeles y las carpetas compartidas; el ratón ya entraba y salía solo antes (según la API de VirtualBox). Otros formatos de disco: VMDK (VMware, VirtualBox también lo abre), VHDX (Hyper-V), QCOW2 (QEMU). La memoria y los procesadores se cambian con la máquina apagada.</aside>
   <p style="font-size:var(--type-small);font-weight:600;color:var(--yellow);text-transform:uppercase;letter-spacing:.06em">Unidad 3</p>
@@ -2644,7 +2654,7 @@
   </div>
 </section>
 
-<!-- 85 Resumen 3/3 -->
+<!-- 86 Resumen 3/3 -->
 <section class="dark" data-label="Resumen 3/3" style="background:var(--navy);color:var(--white);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column">
   <aside class="notas">Resumen de las secciones 3.5 a 3.7 (crear la máquina, la práctica de Ubuntu e instantáneas y clones), 3.8 y 3.10: morado, crear y usar; turquesa, las redes; rosa, el rendimiento. El asistente de nueva máquina de la 7.2.22 sale en inglés: la casilla de la instalación desatendida es «Proceed with Unattended Installation»; con la ISO de Ubuntu sale marcada y hay que desmarcarla. En la máquina Ubuntu el ratón no se queda atrapado aunque falten las Guest Additions (según la API de VirtualBox; confirmarlo con el ratón real); la tecla anfitrión sigue haciendo falta para soltar el teclado y, en máquinas sin escritorio, el ratón. Al entrar por primera vez en Ubuntu, «No actualizar» a la 26.04. Apagar siempre desde el invitado. Compartir (portapapeles, carpetas, USB) abre puertas en el aislamiento. OVF es el mismo formato abierto en varios archivos. Redes: en NAT todas las máquinas tienen la 10.0.2.15 con la puerta de enlace 10.0.2.2; en Red NAT reciben 10.0.2.3, 10.0.2.4… y la puerta de enlace es 10.0.2.1; solo anfitrión, 192.168.56.x con DHCP (el anfitrión es la 192.168.56.1); la red interna no tiene DHCP. El cortafuegos de Windows no contesta al ping. Más recursos ayudan hasta un punto; después, estorban. En VMware el proceso de la máquina es vmware-vmx.exe.</aside>
   <p style="font-size:var(--type-small);font-weight:600;color:var(--yellow);text-transform:uppercase;letter-spacing:.06em">Unidad 3</p>
@@ -2661,7 +2671,7 @@
   </div>
 </section>
 
-<!-- 86 Recursos -->
+<!-- 87 Recursos -->
 <section data-label="Recursos" style="padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:grid;grid-template-columns:1fr 1.5fr;gap:96px">
   <aside class="notas">Recursos para ampliar y para las prácticas. Primero VirtualBox, que es la herramienta del curso: la página oficial, el manual de usuario de la 7.2 (en inglés; la tabla de los modos de red, «Overview of Networking Modes», está en el capítulo de redes) y la página de descargas, donde también está el Extension Pack, que no se instala. Después, más breves, los otros dos programas. Las imágenes de instalación oficiales y las pruebas de rendimiento. En clase, todo sale de la carpeta compartida del profesor; en casa, solo de las páginas oficiales.</aside>
   <div>
@@ -2679,7 +2689,7 @@
   </ul>
 </section>
 
-<!-- 87 Cierre: fin de la UT3 -->
+<!-- 88 Cierre: fin de la UT3 -->
 <section class="dark" data-label="Fin de la UT3" style="background:var(--navy);color:var(--white);padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column;justify-content:space-between;position:relative">
   <img src="img/ia/dudas-preguntas.webp" alt="" style="position:absolute;right:var(--pad-x);top:50%;transform:translateY(-50%);width:540px;height:auto">
   <aside class="notas">Cierre de la unidad. Recordar las fechas: prácticas 3.4, 3.6, 3.9 y 3.11 en clase, todas con VirtualBox, test masivo (3.12) y examen (3.13). Las máquinas se quedan en C:\VM\apellido-nombre: en la UT4 se instala Ubuntu de forma personalizada en una máquina nueva. Windows 11 se crea y se instala en la unidad de Windows (UT8), no en esta.</aside>
@@ -2700,5 +2710,6 @@
 </deck-stage>
 <script src="../assets/deck-stage.js"></script>
 <script src="../assets/som.js"></script>
+<script src="../assets/red-vm.js"></script>
 </body>
 </html>

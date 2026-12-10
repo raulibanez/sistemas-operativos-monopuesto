@@ -1,0 +1,129 @@
+/* Simulador de la red de una máquina virtual (red-vm.js, UT3 sección 3.8).
+   Todas las clases llevan el prefijo rv- (salvo .red-vm, el punto de montaje).
+   Ninguna regla depende de ancestros de fuera de la sección: el carril de miniaturas de deck-stage clona cada
+   sección dentro de un shadow DOM y adopta una copia de las hojas de estilo de la página.
+   Colores de las redes (los pone red-vm.js en el SVG): aula #6D3FC0, NAT #9C5A14, solo anfitrión #0880A2, otra #6B7489.
+   Desde dónde sale el ping: Ubuntu #FF9466, Windows #0B4AB5, servidor #5B6B86. */
+
+.red-vm {
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  column-gap: 40px;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+}
+.red-vm button { font-family: inherit; }
+.red-vm p { margin: 0; }
+
+/* ---------- columna izquierda: título y mandos ---------- */
+.rv-izq { display: flex; flex-direction: column; gap: 18px; min-height: 0; min-width: 0; }
+.rv-cab { display: flex; flex-direction: column; align-items: flex-start; }
+.rv-bloque { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rv-bloque-t { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+.rv-n { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--white); display: grid; place-items: center; font-size: 19px; font-weight: 800; flex: none; }
+.rv-donde { font-size: 18px; font-weight: 600; color: var(--muted); margin-top: -4px; }
+
+.rv-modos, .rv-interruptor { display: grid; background: var(--white); border: 3px solid var(--navy); border-radius: 14px; overflow: hidden; }
+.rv-interruptor { grid-template-columns: 1fr 1fr; }
+.rv-modos button, .rv-interruptor button {
+  font-size: 22px; font-weight: 800; line-height: 1.15; padding: 10px 18px;
+  border: 0; background: var(--white); color: var(--navy); cursor: pointer; transition: background .15s, color .15s;
+}
+.rv-modos button { text-align: left; }
+.rv-modos button + button { border-top: 3px solid var(--navy); }
+.rv-interruptor button + button { border-left: 3px solid var(--navy); }
+.rv-modos button:hover, .rv-interruptor button:hover { background: #EEF3FB; }
+.rv-modos button.rv-activo, .rv-interruptor button.rv-activo { background: var(--navy); color: var(--yellow); }
+
+/* IP a mano, como el formulario de Ubuntu */
+.rv-form { background: var(--white); border-radius: 16px; border-left: 6px solid var(--yellow); box-shadow: 0 2px 0 var(--line); padding: 10px 18px 12px; display: flex; flex-direction: column; gap: 7px; }
+.rv-form[hidden] { display: none; }
+.rv-form-t { font-size: 22px; font-weight: 800; color: var(--navy); }
+.rv-form-sub { font-size: 16px; font-weight: 600; color: var(--muted); margin-top: -6px; }
+.rv-campos { display: flex; flex-direction: column; gap: 8px; }
+.rv-campo { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 10px; }
+.rv-campo > span { font-size: 17px; font-weight: 700; color: var(--muted); }
+.rv-campo input, .rv-fijo {
+  width: 100%; font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--navy);
+  border: 3px solid var(--line); border-radius: 10px; padding: 5px 9px; background: var(--white); line-height: 1.25;
+}
+.rv-campo input:focus { outline: 0; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(79, 138, 224, .2); }
+.rv-campo input.rv-mal { border-color: var(--ko); }
+.rv-fijo { background: var(--bg); color: var(--muted); }
+.rv-form-pie { display: flex; gap: 10px; }
+.rv-msg { font-size: 17px; line-height: 1.32; font-weight: 600; min-height: 0; }
+.rv-msg:empty { display: none; }
+.rv-msg-mal { color: var(--ko); }
+.rv-msg-bien { color: var(--ok); }
+
+.rv-btn { border: 0; border-radius: 12px; padding: 9px 22px; font-size: 20px; font-weight: 800; cursor: pointer; flex: none; transition: background .15s, border-color .15s, transform .1s; }
+.rv-btn:active { transform: scale(.97); }
+.rv-btn-azul { background: var(--blue); color: var(--white); }
+.rv-btn-azul:hover { background: var(--navy); }
+.rv-btn-linea { background: var(--white); color: var(--navy); border: 3px solid var(--line); padding: 6px 19px; }
+.rv-btn-linea:hover { border-color: var(--sky); }
+
+/* ---------- columna derecha: el esquema, «Estás en», el terminal y el por qué ---------- */
+.rv-dcha { display: grid; grid-template-rows: minmax(0, 1fr) auto auto 52px; gap: 10px; min-height: 0; min-width: 0; }
+.rv-esquema { background: var(--white); border-radius: 20px; box-shadow: 0 2px 0 var(--line); padding: 6px 10px; min-height: 0; display: flex; }
+.rv-esquema svg { display: block; width: 100%; height: 100%; }
+.rv-destello { opacity: 0; animation: rv-destello 1.2s ease-out; }
+@keyframes rv-destello { 0% { opacity: 0; } 18% { opacity: 1; } 55% { opacity: .85; } 100% { opacity: 0; } }
+
+/* los equipos que se pueden pulsar */
+.rv-nodo { cursor: pointer; outline: none; }
+.rv-zona { fill: transparent; stroke: transparent; stroke-width: 3; transition: fill .15s, stroke .15s; }
+.rv-nodo:hover .rv-zona { fill: rgba(79, 138, 224, .10); stroke: var(--sky); stroke-dasharray: 8 6; }
+.rv-nodo:focus-visible .rv-zona { fill: rgba(79, 138, 224, .10); stroke: var(--blue); stroke-dasharray: none; }
+.rv-nodo.rv-yo { cursor: default; }
+.rv-nodo.rv-yo:hover .rv-zona { fill: transparent; stroke: transparent; }
+
+/* «Estás en:» con tres pestañas */
+.rv-estas { display: flex; align-items: center; gap: 14px; }
+.rv-estas > span { font-size: 21px; font-weight: 800; color: var(--navy); }
+.rv-pestanas { display: flex; gap: 10px; }
+.rv-pestanas button {
+  display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; line-height: 1;
+  padding: 8px 18px; border-radius: 999px; border: 3px solid var(--line); background: var(--white); color: var(--navy); cursor: pointer;
+}
+.rv-pestanas button > i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.rv-pestanas button.rv-u > i { background: #FF9466; }
+.rv-pestanas button.rv-w > i { background: #0B4AB5; }
+.rv-pestanas button.rv-s > i { background: #5B6B86; }
+.rv-pestanas button:hover { border-color: var(--sky); }
+.rv-pestanas button.rv-activo > i { background: currentColor; }
+.rv-pestanas button.rv-u.rv-activo { background: #FF9466; border-color: #FF9466; color: var(--navy); }
+.rv-pestanas button.rv-w.rv-activo { background: #0B4AB5; border-color: #0B4AB5; color: var(--white); }
+.rv-pestanas button.rv-s.rv-activo { background: #5B6B86; border-color: #5B6B86; color: var(--white); }
+
+/* el terminal: una orden, su salida y la línea donde se escribe (mismo modelo que .p39-term) */
+.rv-term { background: #0B1F44; border-radius: 14px; overflow: hidden; color: #E3EBF8; display: flex; flex-direction: column; min-width: 0; cursor: text; }
+.rv-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 18px; font-weight: 800; padding: 3px 8px 3px 16px; min-height: 34px; flex: none; }
+.rv-barra.rv-u { background: #FF9466; color: var(--navy); }
+.rv-barra.rv-w { background: #0B4AB5; color: var(--white); }
+.rv-barra.rv-s { background: #5B6B86; color: var(--white); }
+.rv-chip { display: inline-block; padding: 2px 14px; border-radius: 999px; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.rv-chip[hidden] { display: none; }
+.rv-chip-ok { background: var(--ok); color: var(--white); }
+.rv-chip-ko { background: var(--ko); color: var(--white); }
+.rv-chip-nada { background: var(--white); color: var(--navy); }
+.rv-txt { padding: 7px 16px 8px; font-family: var(--mono); font-size: 16px; line-height: 1.36; height: 166px; overflow: hidden; display: flex; flex-direction: column; }
+.rv-txt p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-entrada { display: flex; align-items: baseline; gap: 0; margin-top: auto; }
+.rv-prompt { flex: none; white-space: pre; }
+.rv-cmd { flex: 1; min-width: 0; margin-left: .6em; background: transparent; border: 0; outline: 0; padding: 0; color: #FFFFFF; font: inherit; caret-color: var(--yellow); }
+.rv-ojo { color: var(--yellow); font-weight: 600; }
+.rv-gris { color: #9FB4D9; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 16px; }
+.rv-pu { color: #4CD08F; font-weight: 600; }
+.rv-pd { color: #6FA8FF; }
+.rv-pw { color: #7FB0FF; }
+
+.rv-porque { font-size: 19px; line-height: 1.36; color: var(--ink); overflow: hidden; text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-destello { animation: none; }
+  .rv-modos button, .rv-interruptor button, .rv-btn, .rv-zona { transition: none; }
+}
